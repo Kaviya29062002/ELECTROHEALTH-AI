@@ -1,0 +1,2 @@
+# Add this single line inside urlpatterns in users/urls.py (do not replace existing routes):
+path("battery-digital-twin/", views.battery_digital_twin, name="battery_digital_twin"),

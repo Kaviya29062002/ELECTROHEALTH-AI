@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varicose Veins Stages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #00ffe7;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+        }
+
+        .card-header {
+            background-color: #00bcd4;
+            color: #fff;
+            padding: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #00ffe7;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .section-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .section-text ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .section-text ul li {
+            list-style-type: disc;
+            margin-bottom: 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            background: linear-gradient(45deg, #00ffe7, #007bff);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 0 10px #00ffe7;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #007bff, #00ffe7);
+            color: #000;
+            box-shadow: 0 0 15px #00ffe7;
+        }
+
+        .alert {
+            background-color: #c62828;
+            color: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .card-header {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="{% url 'users-home' %}" class="btn mb-3">Home</a>
+        <h1>Varicose Veins Stages</h1>
+
+        {% if predict == 'Mild' %}
+        <div class="card">
+            <div class="card-header">Mild Stage</div>
+            <div class="card-body">
+                <div class="section">
+                    <h5 class="section-title">Description:</h5>
+                    <p class="section-text">Slight swelling and visible vein lines with minimal discomfort. May appear after prolonged standing or activity.</p>
+                </div>
+                <div class="section">
+                    <h5 class="section-title">Symptoms:</h5>
+                    <ul class="section-text">
+                        <li>Spider veins</li>
+                        <li>Leg heaviness</li>
+                        <li>Occasional cramps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% elif predict == 'Moderate' %}
+        <div class="card">
+            <div class="card-header">Moderate Stage</div>
+            <div class="card-body">
+                <div class="section">
+                    <h5 class="section-title">Description:</h5>
+                    <p class="section-text">Bulging varicose veins visible under the skin. Swelling and discomfort increase during the day or after long standing.</p>
+                </div>
+                <div class="section">
+                    <h5 class="section-title">Symptoms:</h5>
+                    <ul class="section-text">
+                        <li>Prominent varicose veins</li>
+                        <li>Swelling by evening</li>
+                        <li>Aching, heaviness</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% elif predict == 'Severe' %}
+        <div class="card">
+            <div class="card-header">Severe Stage</div>
+            <div class="card-body">
+                <div class="section">
+                    <h5 class="section-title">Description:</h5>
+                    <p class="section-text">Severely swollen, twisted veins with persistent pain and high risk of skin discoloration or ulcers if untreated.</p>
+                </div>
+                <div class="section">
+                    <h5 class="section-title">Symptoms:</h5>
+                    <ul class="section-text">
+                        <li>Large, twisted veins</li>
+                        <li>Constant pain, swelling</li>
+                        <li>Skin eczema or ulcers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% elif predict == 'No_Risk' %}
+        <div class="card">
+            <div class="card-header">No Risk</div>
+            <div class="card-body">
+                <div class="section">
+                    <h5 class="section-title">Description:</h5>
+                    <p class="section-text">Your veins are currently healthy. No visible signs of varicose veins or related discomfort detected.</p>
+                </div>
+                <div class="section">
+                    <h5 class="section-title">Recommendations:</h5>
+                    <ul class="section-text">
+                        <li>Maintain active lifestyle</li>
+                        <li>Limit prolonged standing</li>
+                        <li>Monitor leg health regularly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% elif predict == 'Very_Severe' %}
+        <div class="card">
+            <div class="card-header">Very_Severe</div>
+            <div class="card-body">
+                <div class="section">
+                    <h5 class="section-title">Description:</h5>
+                    <p class="section-text">Your veins are currently healthy. No visible signs of varicose veins or related discomfort detected.</p>
+                </div>
+                <div class="section">
+                    <h5 class="section-title">Recommendations:</h5>
+                    <ul class="section-text">
+                        <li>Maintain active lifestyle</li>
+                        <li>Limit prolonged standing</li>
+                        <li>Monitor leg health regularly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="alert">No stage detected. Please verify your input and try again.</div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

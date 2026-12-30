@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>ElectroHealth AI | Battery Health Digital Twin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="keywords" content="ElectroHealth AI, battery health, state of charge, state of health, remaining useful life">
+    <meta name="description" content="ElectroHealth AI monitors battery operating parameters and estimates battery State of Charge, State of Health, and Remaining Useful Life.">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <!-- Bootstrap and Template Stylesheet -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        /* Consistent battery feature-card alignment */
+        .service .section-title {
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+        .service .row.g-4 {
+            align-items: stretch;
+        }
+        .service .row.g-4 > [class*="col-"] {
+            display: flex;
+        }
+        .service .service-item {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .service .service-img {
+            flex: 0 0 190px;
+            height: 190px;
+            overflow: hidden;
+        }
+        .service .service-img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .service .service-content {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .service .service-content h5 {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px !important;
+        }
+        .service .service-content p {
+            flex: 1 1 auto;
+            width: 100%;
+            margin-bottom: 16px !important;
+        }
+        .service .service-content .btn {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+        .service .row.g-4 > .col-12 {
+            justify-content: center;
+        }
+        @media (max-width: 1199.98px) {
+            .service .service-img { flex-basis: 180px; height: 180px; }
+        }
+        @media (max-width: 767.98px) {
+            .service .service-img { flex-basis: 210px; height: 210px; }
+            .service .service-content h5 { min-height: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar and Hero Start -->
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+            <a href="{% url 'users-home' %}" class="navbar-brand p-0">
+                <h1 class="text-primary m-0"><i class="fas fa-battery-three-quarters me-3"></i>ElectroHealth AI</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'users-home' %}" class="nav-item nav-link active">Home</a>
+                        <a href="{% url 'battery_manual_input' %}" class="nav-item nav-link"><i class="fas fa-keyboard"></i> Manual Entry</a>
+                        <a href="{% url 'battery_digital_twin' %}" class="nav-item nav-link"><i class="fas fa-battery-three-quarters"></i> Battery Twin</a>
+                        <a href="{% url 'logout_view' %}" class="nav-item nav-link">Logout</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="nav-item nav-link">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        <!-- Carousel Start: original image slots retained -->
+        <div class="header-carousel owl-carousel">
+            <div class="header-carousel-item">
+                <img src="https://idtxs3.imgix.net/si/40000/D3/71.png?bg=ffffff&border=0&fit=fill&h=900&w=1200" class="img-fluid w-100" alt="Lithium-ion battery pack for smart battery monitoring">
+                <div class="carousel-caption">
+                    <div class="carousel-caption-content p-3">
+                        <h5 class="text-white text-uppercase fw-bold mb-4" style="letter-spacing: 3px;">Smart Battery Monitoring</h5>
+                        <h1 class="display-1 text-capitalize text-white mb-4">Understand Your Battery Health</h1>
+                        <p class="mb-5 fs-5">ElectroHealth AI uses machine-learning models to estimate State of Charge, State of Health, and Remaining Useful Life from battery operating parameters.</p>
+                        {% if user.is_authenticated %}
+                            <a class="btn btn-primary rounded-pill text-white py-3 px-5" href="{% url 'battery_digital_twin' %}">Open Battery Twin</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="header-carousel-item">
+                <img src="https://cdn.pressebox.de/a/1a1371bc6a934101/attachments/0933873.attachment/filename/Lithium-Ionen-Pack_02.jpg" class="img-fluid w-100" alt="Lithium-ion battery cell analytics">
+                <div class="carousel-caption">
+                    <div class="carousel-caption-content p-3">
+                        <h5 class="text-white text-uppercase fw-bold mb-4" style="letter-spacing: 3px;">AI-Powered Battery Analytics</h5>
+                        <h1 class="display-1 text-capitalize text-white mb-4">Monitor. Predict. Maintain.</h1>
+                        <p class="mb-5 fs-5 animated slideInDown">Review simulated sensor readings, explore battery operating conditions, and view model-based health estimates in one digital-twin dashboard.</p>
+                        {% if user.is_authenticated %}
+                            <a class="btn btn-primary rounded-pill text-white py-3 px-5" href="{% url 'battery_manual_input' %}">Enter Battery Data</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Carousel End -->
+    </div>
+    <!-- Navbar and Hero End -->
+
+    {% if user.is_authenticated %}
+    <!-- Services Start -->
+    <div class="container-fluid service py-5">
+        <div class="container py-5">
+            <div class="section-title mb-5 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="sub-style"><h4 class="sub-title px-3 mb-0">What the Platform Does</h4></div>
+                <h1 class="display-3 mb-4">Battery Health Intelligence with AI</h1>
+                <p class="mb-0">ElectroHealth AI brings battery sensor inputs and machine-learning predictions together to help users understand battery condition. The displayed outputs are estimates generated by trained models, not direct physical measurements.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://einfews.energyinfra.market/assets/om-upload/LithiumBattery.jpg" class="img-fluid rounded-top w-100" alt="Battery cells used for state of charge estimation"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">State of Charge (SoC)</h5>
+                            <p class="mb-4">Estimate the battery's remaining charge as a percentage using its operating and sensor parameters.</p>
+                            <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">Explore Battery Twin</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://www.miba.com/fileadmin/_processed_/f/a/csm_Voltlabor_Batteriepack_eb58ccafbf.jpg" class="img-fluid rounded-top w-100" alt="Battery pack used for state of health monitoring"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">State of Health (SoH)</h5>
+                            <p class="mb-4">View an estimated battery health percentage to help interpret the battery's condition over its service life.</p>
+                            <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">View Health Estimate</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://iprorwxhnqkqln5p-static.micyjz.com/cloud/loBpqKnoliSRjljrmnimjq/_0015_IMG_9174.jpg" class="img-fluid rounded-top w-100" alt="Energy storage battery pack for remaining useful life estimation"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">Remaining Useful Life (RUL)</h5>
+                            <p class="mb-4">Estimate remaining useful life from model predictions to support planning and battery maintenance decisions.</p>
+                            <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">View RUL Estimate</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://image.chukouplus.com/upload/C_905/file/20240315/4b78aadb86d6da5d66767a6ce97abab3.jpg" class="img-fluid rounded-top w-100" alt="Battery modules for sensor data monitoring"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">Sensor Data Simulation</h5>
+                            <p class="mb-4">Generate sample battery readings such as voltage, current, temperature, capacity, and internal resistance for model inference.</p>
+                            <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">Get Sensor Data</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://idtxs3.imgix.net/si/40000/D3/71.png?bg=ffffff&border=0&fit=fill&h=900&w=1200" class="img-fluid rounded-top w-100" alt="Battery pack for performance analysis"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">Performance Monitoring</h5>
+                            <p class="mb-4">Review operating values such as load power, current, voltage, and temperature to better understand battery behaviour.</p>
+                            <a href="{% url 'battery_manual_input' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">Enter Parameters</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://cdn.pressebox.de/a/1a1371bc6a934101/attachments/0933873.attachment/filename/Lithium-Ionen-Pack_02.jpg" class="img-fluid rounded-top w-100" alt="Modular battery pack for maintenance planning"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">Maintenance Planning</h5>
+                            <p class="mb-4">Use predicted battery condition as one input when deciding when to inspect, test, or maintain a battery.</p>
+                            <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">Review Predictions</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://einfews.energyinfra.market/assets/om-upload/LithiumBattery.jpg" class="img-fluid rounded-top w-100" alt="Battery module for digital twin monitoring"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">Digital Twin Dashboard</h5>
+                            <p class="mb-4">Explore the battery dashboard to see sensor inputs and SoC, SoH, and RUL predictions in one place.</p>
+                            <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">Open Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item rounded">
+                        <div class="service-img rounded-top"><img src="https://www.miba.com/fileadmin/_processed_/f/a/csm_Voltlabor_Batteriepack_eb58ccafbf.jpg" class="img-fluid rounded-top w-100" alt="Lithium battery pack for manual data input"></div>
+                        <div class="service-content rounded-bottom bg-light p-4">
+                            <h5 class="mb-4">Manual Battery Input</h5>
+                            <p class="mb-4">Enter battery parameters manually when you want to evaluate a specific set of operating conditions.</p>
+                            <a href="{% url 'battery_manual_input' %}" class="btn btn-primary rounded-pill text-white py-2 px-4 mb-2">Manual Entry</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 text-center wow fadeInUp" data-wow-delay="0.2s">
+                    <a class="btn btn-primary rounded-pill text-white py-3 px-5" href="{% url 'battery_digital_twin' %}">Open Battery Digital Twin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Services End -->
+
+    <!-- About Start -->
+    <div class="container-fluid about bg-light py-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 wow fadeInLeft" data-wow-delay="0.2s">
+                    <div class="about-img pb-5 ps-5">
+                        <img src="https://iprorwxhnqkqln5p-static.micyjz.com/cloud/loBpqKnoliSRjljrmnimjq/_0015_IMG_9174.jpg" class="img-fluid rounded w-100" style="object-fit: cover;" alt="Lithium-ion battery pack monitoring">
+                        <div class="about-img-inner"><img src="https://einfews.energyinfra.market/assets/om-upload/LithiumBattery.jpg" class="img-fluid rounded-circle w-100 h-100" alt="Lithium-ion battery cell analytics"></div>
+                        <div class="about-experience">AI-Powered<br>Battery Insights</div>
+                    </div>
+                </div>
+                <div class="col-lg-7 wow fadeInRight" data-wow-delay="0.4s">
+                    <div class="section-title text-start mb-5">
+                        <h4 class="sub-title pe-3 mb-0">About ElectroHealth AI</h4>
+                        <h1 class="display-3 mb-4">A Digital Twin for Battery Condition Estimation</h1>
+                        <p class="mb-4">ElectroHealth AI is a battery-monitoring project that combines sensor parameters with trained machine-learning regression models. It estimates State of Charge (SoC), State of Health (SoH), and Remaining Useful Life (RUL) and presents the results through a digital-twin interface.</p>
+                        <div class="mb-4">
+                            <p class="text-secondary"><i class="fa fa-check text-primary me-2"></i> Uses battery operating parameters such as voltage, current, temperature, and capacity.</p>
+                            <p class="text-secondary"><i class="fa fa-check text-primary me-2"></i> Supports simulated sensor readings and manual parameter entry.</p>
+                            <p class="text-secondary"><i class="fa fa-check text-primary me-2"></i> Displays model-based SoC, SoH, and RUL estimates for exploration.</p>
+                        </div>
+                        <p class="small text-muted mb-4">Important: estimates are for demonstration and decision support only. They should not be used alone to make battery safety decisions.</p>
+                        <a href="{% url 'battery_digital_twin' %}" class="btn btn-primary rounded-pill text-white py-3 px-5">Explore the Digital Twin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Team / Project Modules Start -->
+    <div class="container-fluid team py-5">
+        <div class="container py-5">
+            <div class="section-title mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="sub-style"><h4 class="sub-title px-3 mb-0">Core Modules</h4></div>
+                <h1 class="display-3 mb-4">The Main Parts of ElectroHealth AI</h1>
+                <p class="mb-0">The project is organised around data input, machine-learning inference, and a dashboard that presents the predicted battery condition.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="team-item rounded">
+                        <div class="team-img rounded-top h-100"><img src="https://cdn.pressebox.de/a/1a1371bc6a934101/attachments/0933873.attachment/filename/Lithium-Ionen-Pack_02.jpg" class="img-fluid rounded-top w-100" alt="Battery sensor input module"></div>
+                        <div class="team-content text-center border border-primary border-top-0 rounded-bottom p-4">
+                            <h5>Sensor Input</h5><p class="mb-0">Collects or simulates battery operating parameters</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="team-item rounded">
+                        <div class="team-img rounded-top h-100"><img src="https://idtxs3.imgix.net/si/40000/D3/71.png?bg=ffffff&border=0&fit=fill&h=900&w=1200" class="img-fluid rounded-top w-100" alt="Battery machine learning prediction module"></div>
+                        <div class="team-content text-center border border-primary border-top-0 rounded-bottom p-4">
+                            <h5>ML Prediction Models</h5><p class="mb-0">Estimates SoC, SoH, and RUL from input features</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="team-item rounded">
+                        <div class="team-img rounded-top h-100"><img src="https://image.chukouplus.com/upload/C_905/file/20240315/4b78aadb86d6da5d66767a6ce97abab3.jpg" class="img-fluid rounded-top w-100" alt="Battery digital twin dashboard"></div>
+                        <div class="team-content text-center border border-primary border-top-0 rounded-bottom p-4">
+                            <h5>Digital Twin UI</h5><p class="mb-0">Displays readings and predictions visually</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="team-item rounded">
+                        <div class="team-img rounded-top h-100"><img src="https://www.miba.com/fileadmin/_processed_/f/a/csm_Voltlabor_Batteriepack_eb58ccafbf.jpg" class="img-fluid rounded-top w-100" alt="Battery condition monitoring module"></div>
+                        <div class="team-content text-center border border-primary border-top-0 rounded-bottom p-4">
+                            <h5>Health Monitoring</h5><p class="mb-0">Helps interpret battery condition estimates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Team / Project Modules End -->
+
+    <!-- Testimonials / Project Highlights Start -->
+    <div class="container-fluid testimonial py-5 wow zoomInDown" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="section-title mb-5">
+                <div class="sub-style"><h4 class="sub-title text-white px-3 mb-0">Project Highlights</h4></div>
+                <h1 class="display-3 mb-4">What You Can Explore</h1>
+            </div>
+            <div class="testimonial-carousel owl-carousel">
+                <div class="testimonial-item"><div class="testimonial-inner p-5">
+                    <div class="testimonial-inner-img mb-4"><img src="https://iprorwxhnqkqln5p-static.micyjz.com/cloud/loBpqKnoliSRjljrmnimjq/_0015_IMG_9174.jpg" class="img-fluid rounded-circle" alt="Lithium-ion battery data"></div>
+                    <p class="text-white fs-7">Generate simulated sensor readings and use them as inputs to the trained battery prediction models.</p>
+                    <div class="text-center"><h5 class="mb-2">Sensor Simulation</h5><p class="mb-2 text-white-50">Voltage · Current · Temperature</p></div>
+                </div></div>
+                <div class="testimonial-item"><div class="testimonial-inner p-5">
+                    <div class="testimonial-inner-img mb-4"><img src="https://iprorwxhnqkqln5p-static.micyjz.com/cloud/loBpqKnoliSRjljrmnimjq/_0015_IMG_9174.jpg" class="img-fluid rounded-circle" alt="Battery health monitoring"></div>
+                    <p class="text-white fs-7">Compare the model's estimated State of Charge and State of Health with the operating conditions provided to the application.</p>
+                    <div class="text-center"><h5 class="mb-2">Battery Condition</h5><p class="mb-2 text-white-50">SoC · SoH</p></div>
+                </div></div>
+                <div class="testimonial-item"><div class="testimonial-inner p-5">
+                    <div class="testimonial-inner-img mb-4"><img src="https://iprorwxhnqkqln5p-static.micyjz.com/cloud/loBpqKnoliSRjljrmnimjq/_0015_IMG_9174.jpg" class="img-fluid rounded-circle" alt="Battery remaining useful life estimate"></div>
+                    <p class="text-white fs-7">View the estimated Remaining Useful Life as an additional model output that can inform further inspection and testing.</p>
+                    <div class="text-center"><h5 class="mb-2">Remaining Useful Life</h5><p class="mb-2 text-white-50">RUL Estimate</p></div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+    <!-- Testimonials / Project Highlights End -->
+    {% endif %}
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top" aria-label="Back to top"><i class="fa fa-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/lib/wow/wow.min.js"></script>
+    <script src="/static/lib/easing/easing.min.js"></script>
+    <script src="/static/lib/waypoints/waypoints.min.js"></script>
+    <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

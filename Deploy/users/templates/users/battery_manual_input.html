@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manual Battery Input | ElectroHealth AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #091321;
+            color: #edf4ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .manual-page {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 35px 24px;
+        }
+
+        .manual-card {
+            background: #101c30;
+            border: 1px solid #293b55;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .manual-heading {
+            color: #ffe0a6;
+            margin: 0 0 12px;
+            font-size: 30px;
+        }
+
+        .manual-description {
+            color: #a9bad0;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .manual-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .manual-field {
+            min-width: 0;
+        }
+
+        .manual-field label {
+            display: block;
+            color: #dce8f8;
+            margin-bottom: 9px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .manual-field input {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            background: #091321;
+            border: 1px solid #354a66;
+            border-radius: 9px;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .manual-field input:focus {
+            outline: none;
+            border-color: #ffe0a6;
+            box-shadow: 0 0 0 2px rgba(255, 224, 166, 0.12);
+        }
+
+        .manual-range {
+            display: block;
+            margin-top: 7px;
+            color: #8fa5c0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .manual-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .manual-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .manual-submit {
+            background: #ffe0a6;
+            color: #172033;
+        }
+
+        .manual-submit:hover {
+            background: #ffd27a;
+        }
+
+        .manual-back {
+            background: #24344b;
+            color: #edf4ff;
+        }
+
+        .manual-back:hover {
+            background: #324762;
+        }
+
+        .manual-error {
+            background: #4b2028;
+            border: 1px solid #803943;
+            color: #ffdce0;
+            padding: 14px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .manual-note {
+            color: #8fa5c0;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 650px) {
+            .manual-page {
+                padding: 16px 12px;
+            }
+
+            .manual-card {
+                padding: 20px 16px;
+            }
+
+            .manual-heading {
+                font-size: 24px;
+            }
+
+            .manual-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .manual-actions {
+                flex-direction: column;
+            }
+
+            .manual-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="manual-page">
+    <div class="manual-card">
+
+        <h1 class="manual-heading">
+            Manual Battery Input
+        </h1>
+
+        <p class="manual-description">
+            Enter the battery parameters below to predict
+            State of Charge (SoC), State of Health (SoH),
+            and Remaining Useful Life (RUL).
+        </p>
+
+        {% if error %}
+            <div class="manual-error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="manual-grid">
+
+                {% for field in form_fields %}
+                    <div class="manual-field">
+
+                        <label for="{{ field.name }}">
+                            {{ field.label }} ({{ field.unit }})
+                        </label>
+
+                        <input
+                            type="number"
+                            id="{{ field.name }}"
+                            name="{{ field.name }}"
+                            value="{{ field.value }}"
+                            min="{{ field.minimum }}"
+                            max="{{ field.maximum }}"
+                            step="any"
+                            required
+                        >
+
+                        <span class="manual-range">
+                            Allowed range:
+                            {{ field.minimum }}–{{ field.maximum }}
+                            {{ field.unit }}
+                        </span>
+
+                    </div>
+                {% empty %}
+                    <p>
+                        No battery input fields were provided.
+                        Please check the form_fields variable in views.py.
+                    </p>
+                {% endfor %}
+
+            </div>
+
+            <div class="manual-actions">
+
+                <button
+                    type="submit"
+                    class="manual-button manual-submit">
+                    Submit and Predict
+                </button>
+
+                <a
+                    href="{% url 'battery_digital_twin' %}"
+                    class="manual-button manual-back">
+                    Back to Digital Twin
+                </a>
+
+            </div>
+        </form>
+
+        <p class="manual-note">
+            Prediction results are estimates from the trained model
+            and should not be used alone for battery safety decisions.
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

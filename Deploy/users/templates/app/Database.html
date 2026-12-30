@@ -1,0 +1,156 @@
+{% extends 'users/base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Varicose Veins Data Records</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Poppins', sans-serif;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 95%;
+      margin: 20px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      color: #00ffe7;
+      font-size: 32px;
+      margin-bottom: 25px;
+      text-shadow: 0 0 6px #00ffe7;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow-x: auto;
+    }
+
+    .table thead th {
+      background-color: #00e5ff;
+      color: #000;
+      padding: 14px;
+      font-size: 14px;
+      text-align: center;
+      border: none;
+    }
+
+    .table tbody td {
+      background-color: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .table tbody tr:nth-child(odd) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(0, 229, 255, 0.12);
+      transition: 0.3s;
+    }
+
+    .table th, .table td {
+      vertical-align: middle;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background: linear-gradient(45deg, #00ffe7, #007bff);
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s ease;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px #00ffe7;
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, #007bff, #00ffe7);
+      color: #000;
+      box-shadow: 0 0 15px #00ffe7;
+    }
+
+    @media (max-width: 768px) {
+      .table {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="{% url 'users-home' %}" class="btn">Home</a>
+    <h2>Varicose Veins Data Records</h2>
+
+    <div class="table-responsive">
+      <table class="table table-hover table-striped">
+        <thead>
+          <tr>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>BMI</th>
+            <th>Family History</th>
+            <th>Occupation Type</th>
+            <th>Standing (hrs)</th>
+            <th>Pregnancy History</th>
+            <th>BP</th>
+            <th>Smoking</th>
+            <th>Swelling</th>
+            <th>Skin Discoloration</th>
+            <th>Physical Activity</th>
+            <th>Leg Pain</th>
+            <th>Label</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in data %}
+          <tr>
+            <td>{{ item.age }}</td>
+            <td>{{ item.gender }}</td>
+            <td>{{ item.BMI }}</td>
+            <td>{{ item.family_history }}</td>
+            <td>{{ item.occupation_type }}</td>
+            <td>{{ item.duration_standing_hours }}</td>
+            <td>{{ item.pregnancy_history }}</td>
+            <td>{{ item.blood_pressure }}</td>
+            <td>{{ item.smoking_status }}</td>
+            <td>{{ item.swelling }}</td>
+            <td>{{ item.skin_discoloration }}</td>
+            <td>{{ item.physical_activity }}</td>
+            <td>{{ item.leg_pain_level }}</td>
+            <td>{{ item.label }}</td>
+            <td>{{ item.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
+{% endblock content %}
