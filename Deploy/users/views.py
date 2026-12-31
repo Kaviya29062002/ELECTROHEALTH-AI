@@ -171,7 +171,7 @@ BATTERY_MODEL_PATH = Path(
 
 # Fallback: model stored in the Django project root
 PROJECT_MODEL_PATH = (
-    Path(settings.BASE_DIR) / "electrohealth_battery_model.pkl"
+    Path(settings.BASE_DIR) / "users" / "electrohealth_battery_model.pkl"
 )
 
 BATTERY_FEATURES = [
